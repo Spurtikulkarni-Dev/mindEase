@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - The MindEase</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary: #4a7c7e;
+            --secondary: #a3c9a8;
+            --accent: #e9d8a6;
+            --light: #f5f5f5;
+            --dark: #2b2d42;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+        }
+
+        .logo-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .logo-icon {
+            color: white;
+            font-size: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.95);
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.25s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(74, 124, 126, 0.6), rgba(74, 124, 126, 0.6)), url('https://images.unsplash.com/photo-1506126613408-cca07d5b1561?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            padding-top: 80px;
+        }
+
+        .card-hover { transition: all 0.25s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+
+        .fade-in { opacity: 0; transform: translateY(18px); transition: all 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .form-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(74,124,126,0.12); }
+
+        /* Modal backdrop transition */
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+
+<body class="bg-gray-50" x-data="alpineAbout()">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="logo-container">
+                        <i class="fas fa-spa logo-icon"></i>
+                    </div>
+                    <span class="logo-font text-2xl font-bold text-gray-800">The MindEase</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/homepage.html" class="nav-link text-gray-600">Home</a>
+                    <a href="/meditationpage.html" class="nav-link text-gray-600">Meditations</a>
+                    <a href="/about.html" class="nav-link text-gray-600 font-semibold">About</a>
+                    <a href="/blog.html" class="nav-link text-gray-600">Blog</a>
+                    <a href="/contact.html" class="nav-link text-gray-600">Contact</a>
+                </div>
+
+                <!-- Desktop Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button type="button" class="text-gray-600 hover:text-primary transition px-4 py-2" @click="showLoginModal = true">
+                        Login
+                    </button>
+                    <button type="button" class="btn-primary text-white px-6 py-2 rounded-full font-medium" @click="showSignupModal = true">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button type="button" @click="showMobileMenu = !showMobileMenu" class="text-gray-600 hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="showMobileMenu" x-transition x-cloak class="md:hidden mt-4 pb-4 mobile-menu">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="nav-link text-gray-600 py-2">Home</a>
+                    <a href="meditationpage.html" class="nav-link text-gray-600 py-2">Meditations</a>
+                    <a href="about.html" class="nav-link text-gray-600 py-2">About</a>
+                    <a href="#" class="nav-link text-gray-600 py-2">Blog</a>
+                    <a href="#" class="nav-link text-gray-600 py-2">Contact</a>
+                    <div class="flex flex-col space-y-3 pt-3 border-t border-gray-200 mt-3">
+                        <button type="button" class="text-gray-600 hover:text-primary transition px-4 py-2 text-left" @click="showLoginModal = true; showMobileMenu = false">
+                            Login
+                        </button>
+                        <button type="button" class="btn-primary text-white px-6 py-2 rounded-full font-medium text-center" @click="showSignupModal = true; showMobileMenu = false">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-bg min-h-[40vh] flex items-center text-white">
+        <div class="container mx-auto px-6 text-center py-20">
+            <h1 class="logo-font text-5xl md:text-6xl font-bold mb-4 fade-in">About The MindEase</h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto fade-in">We help busy people find calm. Through accessible guided meditations, community support, and expert-led programs we make mindfulness a practical daily habit.</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">Our Story</h2>
+                    <p class="text-gray-600 mb-4">Founded by a small group of practitioners and designers, The MindEase started as a weekend mindfulness meetup and grew into a community platform that supports tens of thousands of members worldwide. We focus on short, evidence-based practices that fit into real life.</p>
+
+                    <h3 class="text-xl font-semibold mt-6 mb-2">Mission</h3>
+                    <p class="text-gray-600">Make high-quality mindfulness practices accessible to everyone — simple, science-backed, and friendly for beginners.</p>
+
+                    <h3 class="text-xl font-semibold mt-6 mb-2">Vision</h3>
+                    <p class="text-gray-600">A world where daily moments of pause support mental wellbeing, deeper relationships, and clearer thinking.</p>
+
+                    <div class="grid grid-cols-3 gap-4 mt-8">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold">50k+</p>
+                            <p class="text-sm text-gray-600">Happy Meditators</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold">120+</p>
+                            <p class="text-sm text-gray-600">Guided Programs</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold">24/7</p>
+                            <p class="text-sm text-gray-600">Community Support</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Meditation Practice" class="rounded-2xl shadow-xl w-full h-96 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Work -->
+    <section class="bg-gray-50 py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">How We Work</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Short, consistent practices + community accountability + expert guidance.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl card-hover">
+                    <div class="text-primary mb-4 text-3xl"><i class="fas fa-clock"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">Short Practices</h3>
+                    <p class="text-gray-600">Micro practices (5–15 mins) you can do anytime to reset and refocus.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl card-hover">
+                    <div class="text-primary mb-4 text-3xl"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">Expert Teachers</h3>
+                    <p class="text-gray-600">Lessons and live sessions led by experienced instructors and researchers.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl card-hover">
+                    <div class="text-primary mb-4 text-3xl"><i class="fas fa-users"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">Community</h3>
+                    <p class="text-gray-600">Peer groups, challenges, and accountability to help you keep the habit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Meet the Team</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">A small team of teachers, designers, and engineers building tools for calm.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team member" class="w-28 h-28 rounded-full mx-auto mb-4 object-cover">
+                    <h4 class="font-semibold">Aisha Patel</h4>
+                    <p class="text-sm text-gray-600 mb-2">Head of Mindfulness</p>
+                    <p class="text-gray-600 text-sm">Meditation teacher with 10+ years of experience in mindfulness-based stress reduction.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team member" class="w-28 h-28 rounded-full mx-auto mb-4 object-cover">
+                    <h4 class="font-semibold">Rahul Sharma</h4>
+                    <p class="text-sm text-gray-600 mb-2">Product Lead</p>
+                    <p class="text-gray-600 text-sm">Designs simple experiences that help people stick with practice.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Team member" class="w-28 h-28 rounded-full mx-auto mb-4 object-cover">
+                    <h4 class="font-semibold">Meera Joshi</h4>
+                    <p class="text-sm text-gray-600 mb-2">Community Manager</p>
+                    <p class="text-gray-600 text-sm">Runs group programs and keeps our community welcoming and safe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ + CTA -->
+    <section class="bg-gray-50 py-16">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-10">
+            <div>
+                <h3 class="text-2xl font-bold mb-4">Frequently Asked Questions</h3>
+                <div class="space-y-4 text-gray-600">
+                    <div>
+                        <p class="font-semibold">Do I need prior experience?</p>
+                        <p class="text-sm">No — our programs are friendly to complete beginners and also useful for experienced practitioners.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">How long are sessions?</p>
+                        <p class="text-sm">Most guided practices range from 5–30 minutes so you can pick what fits your day.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Can I join live sessions?</p>
+                        <p class="text-sm">Yes — we run regular live sessions. Members receive schedules via email and inside the app.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-md flex flex-col justify-center">
+                <h3 class="text-2xl font-bold mb-4">Ready to try?</h3>
+                <p class="text-gray-600 mb-6">Get 7 days free access to all programs. No credit card required.</p>
+                <button type="button" class="btn-primary text-white px-6 py-3 rounded-full w-48" @click="showSignupModal = true">Start Free Trial</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="logo-container">
+                            <i class="fas fa-spa logo-icon"></i>
+                        </div>
+                        <span class="logo-font text-2xl font-bold text-white">The MindEase</span>
+                    </div>
+                    <p class="mb-4 text-sm">Your journey to mindfulness starts here. Find peace, clarity, and joy through meditation.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="meditationpage.html" class="hover:text-white transition">Meditations</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Programs</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Beginner's Course</a></li>
+                        <li><a href="#" class="hover:text-white transition">Stress Management</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sleep Better</a></li>
+                        <li><a href="#" class="hover:text-white transition">Mindful Living</a></li>
+                        <li><a href="#" class="hover:text-white transition">Advanced Practices</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2"></i> hello@themindease.com</li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> 123 Mindful Street, Peace City</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 The MindEase. All rights reserved. | <a href="#" class="hover:text-white">Privacy Policy</a> | <a href="#" class="hover:text-white">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div x-show="showLoginModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="absolute inset-0 bg-black opacity-50" @click="showLoginModal = false"></div>
+        <div x-transition class="relative bg-white rounded-lg shadow-lg w-full max-w-lg p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="logo-font text-2xl font-bold">Login to Your Account</h3>
+                <button type="button" class="text-gray-400 hover:text-gray-600" @click="showLoginModal = false"><i class="fas fa-times"></i></button>
+            </div>
+            <form @submit.prevent="handleLogin">
+                <div class="mb-4">
+                    <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input id="login-email" type="email" x-model="loginForm.email" required class="form-input w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="mb-4">
+                    <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input id="login-password" type="password" x-model="loginForm.password" required class="form-input w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center">
+                        <input id="remember-me" name="remember-me" type="checkbox" x-model="loginForm.remember" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                    </div>
+                    <div class="text-sm"><a href="#" class="text-primary hover:underline">Forgot your password?</a></div>
+                </div>
+                <button type="submit" class="btn-primary w-full py-2 px-4 rounded-md text-white font-medium">Sign in</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div x-show="showSignupModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="absolute inset-0 bg-black opacity-50" @click="showSignupModal = false"></div>
+        <div x-transition class="relative bg-white rounded-lg shadow-lg w-full max-w-lg p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="logo-font text-2xl font-bold">Create Your Account</h3>
+                <button type="button" class="text-gray-400 hover:text-gray-600" @click="showSignupModal = false"><i class="fas fa-times"></i></button>
+            </div>
+            <form @submit.prevent="handleSignup">
+                <div class="mb-4">
+                    <label for="signup-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input id="signup-name" type="text" x-model="signupForm.name" required class="form-input w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="mb-4">
+                    <label for="signup-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input id="signup-email" type="email" x-model="signupForm.email" required class="form-input w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="mb-4">
+                    <label for="signup-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input id="signup-password" type="password" x-model="signupForm.password" required class="form-input w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="mb-4">
+                    <label for="signup-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                    <input id="signup-confirm-password" type="password" x-model="signupForm.confirmPassword" required class="form-input w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="mb-6 flex items-center">
+                    <input id="accept-terms" name="accept-terms" type="checkbox" x-model="signupForm.terms" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mr-2">
+                    <label for="accept-terms" class="text-sm text-gray-700">I agree to the <a href="#" class="text-primary hover:underline">Terms and Conditions</a></label>
+                </div>
+                <button type="submit" class="btn-primary w-full py-2 px-4 rounded-md text-white font-medium">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function alpineAbout(){
+            return {
+                showLoginModal: false,
+                showSignupModal: false,
+                showMobileMenu: false,
+                loginForm: { email: '', password: '', remember: false },
+                signupForm: { name: '', email: '', password: '', confirmPassword: '', terms: false },
+                handleLogin(){
+                    alert('Login functionality would be implemented here');
+                    this.showLoginModal = false;
+                },
+                handleSignup(){
+                    if(this.validateSignup()){
+                        alert('Signup functionality would be implemented here');
+                        this.showSignupModal = false;
+                    }
+                },
+                validateSignup(){
+                    if (this.signupForm.password !== this.signupForm.confirmPassword) {
+                        alert('Passwords do not match');
+                        return false;
+                    }
+                    if (!this.signupForm.terms) {
+                        alert('Please accept the terms and conditions');
+                        return false;
+                    }
+                    return true;
+                }
+            }
+        }
+
+        // Fade in observer for elements with .fade-in
+        const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries)=>{
+            entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('visible'); } });
+        }, observerOptions);
+        document.addEventListener('DOMContentLoaded', ()=>{
+            document.querySelectorAll('.fade-in').forEach(el=> observer.observe(el));
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if(href.length>1){
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

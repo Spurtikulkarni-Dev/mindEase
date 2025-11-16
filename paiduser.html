@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The MindEase - Subscription</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom font if needed, otherwise Tailwind's defaults are fine */
+        /* You can link a Google Font here, e.g., 'Poppins' */
+         /* --- kept your original styles (colors, fonts, hero-bg etc) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+        .bg-mindpause-header {
+            background-color: #5d888e; /* A slightly darker shade of your header blue/green */
+        }
+        .text-mindpause-header {
+            color: #5d888e;
+        }
+        .border-mindpause-header {
+            border-color: #5d888e;
+        }
+        :root {
+            --primary: #4a7c7e;
+            --secondary: #a3c9a8;
+            --accent: #e9d8a6;
+            --light: #f5f5f5;
+            --dark: #2b2d42;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+        }
+
+        .logo-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            /* kept your original hero background and overlay, reduced overlay alpha slightly for readability */
+            background: linear-gradient(rgba(74, 124, 126, 0.6), rgba(74, 124, 126, 0.6)), url('https://images.unsplash.com/photo-1506126613408-cca07d5b1561?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            padding-top: 100px; /* keeps hero below fixed nav (adjusted slightly) */
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a6264;
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-white:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            color: var(--primary);
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(163, 201, 168, 0.2), rgba(233, 216, 166, 0.2));
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .logo-icon {
+            color: white;
+            font-size: 24px;
+        }
+
+        .cta-gradient {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            min-height: 400px;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 124, 126, 0.2);
+        }
+
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+
+        /* make sure hero text is readable on small screens */
+        @media (max-width: 768px) {
+            .hero-bg { padding-top: 110px; }
+            .hero-headline { font-size: 2rem; }
+        }
+    </style>
+</head>
+
+   <body class="bg-gray-50" x-data="{
+    page: 'home',
+    showLoginModal: false,
+    showSignupModal: false,
+    showMobileMenu: false,
+    loginForm: {
+        email: '',
+        password: '',
+        remember: false
+    },
+    signupForm: {
+        name: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+        terms: false
+    },
+    handleLogin() {
+        // For demo: simple validation and close modal
+        if (!this.loginForm.email || !this.loginForm.password) {
+            alert('Please enter email and password');
+            return;
+        }
+        alert('Logged in (demo) — email: ' + this.loginForm.email);
+        this.showLoginModal = false;
+    },
+    handleSignup() {
+        if (!this.validateSignup()) return;
+        alert('Account created (demo) — name: ' + this.signupForm.name);
+        this.showSignupModal = false;
+    },
+    validateSignup() {
+        if (this.signupForm.password !== this.signupForm.confirmPassword) {
+            alert('Passwords do not match');
+            return false;
+        }
+        if (!this.signupForm.terms) {
+            alert('Please accept the terms and conditions');
+            return false;
+        }
+        return true;
+    },
+    showPage(p) {
+        this.page = p;
+        // scroll to top visually
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}">
+
+    <!-- Navigation (KEPT EXACT AS YOUR ORIGINAL) -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="logo-container">
+                        <i class="fas fa-spa logo-icon"></i>
+                    </div>
+                    <span class="logo-font text-2xl font-bold text-gray-800">The MindEase</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/homepage.html" class="nav-link text-gray-600">Home</a>
+                    <a href="/meditationpage.html" class="nav-link text-gray-600">Meditations</a>
+                    <a href="/about.html" class="nav-link text-gray-600">About</a>
+                    <a href="/blog.html" class="nav-link text-gray-600">Blog</a>
+                    <a href="/contact.html" class="nav-link text-gray-600">Contact</a>
+                </div>
+                
+                <!-- Desktop Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-primary transition px-4 py-2" @click="showLoginModal = true">
+                        Login
+                    </button>
+                    <button class="btn-primary text-white px-6 py-2 rounded-full font-medium" @click="showSignupModal = true">
+                        Sign Up
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="showMobileMenu = !showMobileMenu" class="text-gray-600 hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div x-show="showMobileMenu" x-transition class="md:hidden mt-4 pb-4 mobile-menu">
+                <div class="flex flex-col space-y-3">
+                    <a href="#" class="nav-link text-gray-600 py-2">Home</a>
+                    <a href="#" class="nav-link text-gray-600 py-2">Meditations</a>
+                    <a href="#" class="nav-link text-gray-600 py-2">About</a>
+                    <a href="#" class="nav-link text-gray-600 py-2">Blog</a>
+                    <a href="#" class="nav-link text-gray-600 py-2">Contact</a>
+                    <div class="flex flex-col space-y-3 pt-3 border-t border-gray-200 mt-3">
+                        <button class="text-gray-600 hover:text-primary transition px-4 py-2 text-left" @click="showLoginModal = true; showMobileMenu = false">
+                            Login
+                        </button>
+                        <button class="btn-primary text-white px-6 py-2 rounded-full font-medium text-center" @click="showSignupModal = true; showMobileMenu = false">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+     <main class="py-16 md:py-24">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800">Choose Your Path to Peace</h1>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Unlock our full library of guided meditations, exclusive content, and advanced features with a plan that fits you.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+                <div class="bg-white rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105">
+                    <h2 class="text-2xl font-bold text-mindpause-header">Monthly</h2>
+                    <p class="mt-2 text-gray-500">Perfect for exploring a little deeper.</p>
+                    <div class="flex items-baseline mt-4 mb-6">
+                        <span class="text-4xl font-extrabold text-gray-900">$9.99</span>
+                        <span class="text-lg text-gray-500 ml-1">/month</span>
+                    </div>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Access to 500+ guided meditations</li>
+                        <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Daily meditation streaks</li>
+                        <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Offline listening</li>
+                    </ul>
+                    <button class="w-full mt-8 bg-mindpause-header text-white font-semibold py-3 rounded-md hover:bg-opacity-90 transition shadow-lg">Start Monthly</button>
+                </div>
+
+                <div class="relative bg-mindpause-header text-white rounded-xl shadow-2xl p-8 transform transition-transform duration-300 scale-105">
+                    <div class="absolute -top-3 right-0 bg-yellow-400 text-mindpause-header text-xs font-bold px-3 py-1 rounded-full uppercase">Best Value</div>
+                    <h2 class="text-2xl font-bold">Annual</h2>
+                    <p class="mt-2 text-gray-200">The most cost-effective path to lasting peace.</p>
+                    <div class="flex items-baseline mt-4 mb-6">
+                        <span class="text-4xl font-extrabold text-white">$79.99</span>
+                        <span class="text-lg text-gray-300 ml-1">/year</span>
+                    </div>
+                    <ul class="text-gray-100 space-y-3">
+                        <li class="flex items-center"><svg class="h-5 w-5 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Everything in Monthly, plus:</li>
+                        <li class="flex items-center"><svg class="h-5 w-5 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Access to live Q&A sessions with mindfulness experts</li>
+                        <li class="flex items-center"><svg class="h-5 w-5 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Guided meditation courses for deeper practice</li>
+                    </ul>
+                    <button class="w-full mt-8 bg-white text-mindpause-header font-semibold py-3 rounded-md hover:bg-opacity-90 transition shadow-lg">Go Annual</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105">
+                    <h2 class="text-2xl font-bold text-mindpause-header">Lifetime</h2>
+                    <p class="mt-2 text-gray-500">A one-time investment in your lifelong well-being.</p>
+                    <div class="flex items-baseline mt-4 mb-6">
+                        <span class="text-4xl font-extrabold text-gray-900">$249</span>
+                        <span class="text-lg text-gray-500 ml-1">one-time</span>
+                    </div>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>All annual plan benefits</li>
+                        <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Free access to all future premium content</li>
+                        <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Priority email support</li>
+                    </ul>
+                    <button class="w-full mt-8 bg-mindpause-header text-white font-semibold py-3 rounded-md hover:bg-opacity-90 transition shadow-lg">Buy Lifetime</button>
+                </div>
+            </div>
+        </div>
+        </main>
+ <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="logo-container">
+                            <i class="fas fa-spa logo-icon"></i>
+                        </div>
+                        <span class="logo-font text-2xl font-bold text-white">The MindEase</span>
+                    </div>
+                    <p class="mb-4">
+                        Your journey to mindfulness starts here. Find peace, clarity, and joy through meditation.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition">Meditations</a></li>
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Programs</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Beginner's Course</a></li>
+                        <li><a href="#" class="hover:text-white transition">Stress Management</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sleep Better</a></li>
+                        <li><a href="#" class="hover:text-white transition">Mindful Living</a></li>
+                        <li><a href="#" class="hover:text-white transition">Advanced Practices</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>hello@themindpause.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>123 Mindful Street, Peace City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p>&copy; 2023 The MindEase. All rights reserved. | <a href="#" class="hover:text-white transition">Privacy Policy</a> | <a href="#" class="hover:text-white transition">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

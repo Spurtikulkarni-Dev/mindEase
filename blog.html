@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - The Mind Pause</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --primary: #4a7c7e;
+            --secondary: #a3c9a8;
+            --accent: #e9d8a6;
+            --light: #f5f5f5;
+            --dark: #2b2d42;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+        }
+        
+        .logo-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(74, 124, 126, 0.7), rgba(74, 124, 126, 0.7)), url('https://images.unsplash.com/photo-1516534775068-ba3e7458af70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            padding-top: 80px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a6264;
+            transform: translateY(-2px);
+        }
+        
+        .btn-white {
+            background-color: white;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-white:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .logo-icon {
+            color: white;
+            font-size: 24px;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 124, 126, 0.2);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="logo-container">
+                        <i class="fas fa-spa logo-icon"></i>
+                    </div>
+                    <span class="logo-font text-2xl font-bold text-gray-800">The MindEase</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="/homepage.html" class="nav-link text-gray-600">Home</a>
+                    <a href="/meditations.html" class="nav-link text-gray-600">Meditations</a>
+                    <a href="/about.html" class="nav-link text-gray-600">About</a>
+                    <a href="/blog.html" class="nav-link text-gray-600">Blog</a>
+                    <a href="/contact.html" class="nav-link text-gray-600">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-primary transition">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <button id="userProfileBtn" class="btn-primary text-white px-6 py-2 rounded-full font-medium">
+                        <i class="fas fa-user mr-2"></i> Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-[60vh] flex items-center text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="logo-font text-5xl md:text-6xl font-bold mb-6">
+                Join Our Mindful Community
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">
+                Connect with fellow meditators, share experiences, and grow together on your mindfulness journey
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="btn-white px-8 py-4 rounded-full font-semibold text-lg">
+                    Join Community
+                </button>
+                <button class="border-2 border-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-primary transition">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="logo-font text-4xl font-bold mb-4">Become Part of Our Community</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Create an account to connect with other meditators, join discussions, and share your journey
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden">
+                    <div class="flex border-b">
+                        <button id="loginTab" class="flex-1 py-4 text-center font-medium tab-active">
+                            Login
+                        </button>
+                        <button id="signupTab" class="flex-1 py-4 text-center font-medium text-gray-500">
+                            Sign Up
+                        </button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div id="loginForm" class="p-8">
+                        <form id="loginFormElement">
+                            <div class="mb-6">
+                                <label for="loginEmail" class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" id="loginEmail" class="form-input w-full px-4 py-3 border rounded-lg focus:outline-none" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="loginPassword" class="block text-gray-700 mb-2">Password</label>
+                                <input type="password" id="loginPassword" class="form-input w-full px-4 py-3 border rounded-lg focus:outline-none" required>
+                            </div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="rememberMe" class="mr-2">
+                                    <label for="rememberMe">Remember me</label>
+                                </div>
+                                <a href="#" class="text-primary hover:underline">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                                Login
+                            </button>
+                        </form>
+                        
+                        <div class="mt-6 text-center">
+                            <p class="text-gray-600">Or login with</p>
+                            <div class="flex justify-center space-x-4 mt-4">
+                                <button class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </button>
+                                <button class="w-12 h-12 rounded-full bg-red-500 text-white flex items-center justify-center hover:bg-red-600 transition">
+                                    <i class="fab fa-google"></i>
+                                </button>
+                                <button class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center hover:bg-gray-800 transition">
+                                    <i class="fab fa-apple"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Signup Form -->
+                    <div id="signupForm" class="p-8 hidden">
+                        <form id="signupFormElement">
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="signupFirstName" class="block text-gray-700 mb-2">First Name</label>
+                                    <input type="text" id="signupFirstName" class="form-input w-full px-4 py-3 border rounded-lg focus:outline-none" required>
+                                </div>
+                                <div>
+                                    <label for="signupLastName" class="block text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" id="signupLastName" class="form-input w-full px-4 py-3 border rounded-lg focus:outline-none" required>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label for="signupEmail" class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" id="signupEmail" class="form-input w-full px-4 py-3 border rounded-lg focus:outline-none" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="signupPassword" class="block text-gray-700 mb-2">Password</label>
+                                <input type="password" id="signupPassword" class="form-input w-full px-4 py-3 border rounded-lg focus:outline-none" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="confirmPassword" class="block text-gray-700 mb-2">Confirm Password</label>
+                                <input type="password" id="confirmPassword" class="form-input w-full px-4 py-3 border rounded-lg focus:outline-none" required>
+                            </div>
+                            <div class="mb-6">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="agreeTerms" class="mr-2" required>
+                                    <label for="agreeTerms">I agree to the <a href="#" class="text-primary hover:underline">Terms and Conditions</a></label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                                Create Account
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Features -->
+    <section class="section-padding bg-gradient-to-br from-primary/5 to-secondary/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="logo-font text-4xl font-bold mb-4">Community Benefits</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Join our supportive community and enhance your meditation practice
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-xl p-8 shadow-md">
+                    <div class="text-primary mb-6">
+                        <i class="fas fa-users text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Connect with Others</h3>
+                    <p class="text-gray-600 mb-6">
+                        Meet like-minded individuals who share your interest in mindfulness and meditation
+                    </p>
+                    <a href="#" class="text-primary font-medium hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl p-8 shadow-md">
+                    <div class="text-primary mb-6">
+                        <i class="fas fa-comments text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Join Discussions</h3>
+                    <p class="text-gray-600 mb-6">
+                        Participate in meaningful conversations about meditation techniques and experiences
+                    </p>
+                    <a href="#" class="text-primary font-medium hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl p-8 shadow-md">
+                    <div class="text-primary mb-6">
+                        <i class="fas fa-calendar-alt text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Group Meditations</h3>
+                    <p class="text-gray-600 mb-6">
+                        Join live group meditation sessions led by experienced instructors from around the world
+                    </p>
+                    <a href="#" class="text-primary font-medium hover:underline">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="logo-font text-4xl font-bold mb-4">Community Stories</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Hear from members of our meditation community
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "Joining The MindEase community has been life-changing. The support and connections I've made have deepened my practice in ways I never imagined."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Community Member" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">Jessica Taylor</p>
+                            <p class="text-sm text-gray-600">Community Member</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "The group meditations are incredible. Meditating with others creates a powerful energy that enhances my personal practice."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Community Member" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">David Wilson</p>
+                            <p class="text-sm text-gray-600">Community Member</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "As a beginner, I felt overwhelmed. The community welcomed me with open arms and provided guidance that helped me establish a consistent practice."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Community Member" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">Amanda Johnson</p>
+                            <p class="text-sm text-gray-600">Community Member</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="logo-font text-4xl font-bold mb-6">Join Our Community Today</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">
+                Become part of a supportive network of meditators committed to personal growth and mindfulness
+            </p>
+            <button class="bg-white text-primary px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition">
+                Sign Up Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="logo-container">
+                            <i class="fas fa-spa logo-icon"></i>
+                        </div>
+                        <span class="logo-font text-2xl font-bold text-white">The MindEase</span>
+                    </div>
+                    <p class="mb-4">
+                        Your journey to mindfulness starts here. Find peace, clarity, and joy through meditation.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/homepage.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="/meditationpage.html" class="hover:text-white transition">Meditations</a></li>
+                        <li><a href="/contact.html" class="hover:text-white transition">Community</a></li>
+                        <li><a href="/blog.html" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="./contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Programs</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Beginner's Course</a></li>
+                        <li><a href="#" class="hover:text-white transition">Stress Management</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sleep Better</a></li>
+                        <li><a href="#" class="hover:text-white transition">Mindful Living</a></li>
+                        <li><a href="#" class="hover:text-white transition">Advanced Practices</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>hello@theminpause.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>123 Mindful Street, Peace City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p>&copy; 2023 The MindEase. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('tab-active');
+            signupTab.classList.remove('tab-active');
+            loginForm.classList.remove('hidden');
+            signupForm.classList.add('hidden');
+        });
+        
+        signupTab.addEventListener('click', () => {
+            signupTab.classList.add('tab-active');
+            loginTab.classList.remove('tab-active');
+            signupForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        });
+        
+        // Form submission handlers
+        document.getElementById('loginFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // In a real app, this would be an API call
+            console.log('Login submitted:', { email, password });
+            alert('Login successful! Redirecting to community dashboard...');
+            
+            // Simulate successful login
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            
+            // Update UI
+            updateAuthUI();
+        });
+        
+        document

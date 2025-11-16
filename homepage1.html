@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>The Mind Pause - Mindful Meditation (All-in-one)</title>
+
+    <!-- Tailwind + Alpine + FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- kept your original styles (colors, fonts, hero-bg etc) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary: #4a7c7e;
+            --secondary: #a3c9a8;
+            --accent: #e9d8a6;
+            --light: #f5f5f5;
+            --dark: #2b2d42;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+        }
+
+        .logo-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            /* kept your original hero background and overlay, reduced overlay alpha slightly for readability */
+            background: linear-gradient(rgba(74, 124, 126, 0.6), rgba(74, 124, 126, 0.6)), url('https://images.unsplash.com/photo-1506126613408-cca07d5b1561?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            padding-top: 100px; /* keeps hero below fixed nav (adjusted slightly) */
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a6264;
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-white:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            color: var(--primary);
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(163, 201, 168, 0.2), rgba(233, 216, 166, 0.2));
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .logo-icon {
+            color: white;
+            font-size: 24px;
+        }
+
+        .cta-gradient {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            min-height: 400px;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 124, 126, 0.2);
+        }
+
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+
+        /* make sure hero text is readable on small screens */
+        @media (max-width: 768px) {
+            .hero-bg { padding-top: 110px; }
+            .hero-headline { font-size: 2rem; }
+        }
+    </style>
+</head>
+
+<!--
+  NOTE:
+  - I preserved your original navbar and footer markup exactly (copied verbatim).
+  - I added a small Alpine data object at the body level (keeps your original modal variables + page toggle).
+  - The nav/footer HTML **was not changed** — they are the same as the first file you provided.
+-->
+<body class="bg-gray-50" x-data="{
+    page: 'home',
+    showLoginModal: false,
+    showSignupModal: false,
+    showMobileMenu: false,
+    loginForm: {
+        email: '',
+        password: '',
+        remember: false
+    },
+    signupForm: {
+        name: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+        terms: false
+    },
+    handleLogin() {
+        // For demo: simple validation and close modal
+        if (!this.loginForm.email || !this.loginForm.password) {
+            alert('Please enter email and password');
+            return;
+        }
+        alert('Logged in (demo) — email: ' + this.loginForm.email);
+        this.showLoginModal = false;
+    },
+    handleSignup() {
+        if (!this.validateSignup()) return;
+        alert('Account created (demo) — name: ' + this.signupForm.name);
+        this.showSignupModal = false;
+    },
+    validateSignup() {
+        if (this.signupForm.password !== this.signupForm.confirmPassword) {
+            alert('Passwords do not match');
+            return false;
+        }
+        if (!this.signupForm.terms) {
+            alert('Please accept the terms and conditions');
+            return false;
+        }
+        return true;
+    },
+    showPage(p) {
+        this.page = p;
+        // scroll to top visually
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}">
+
+    <!-- Navigation (KEPT EXACT AS YOUR ORIGINAL) -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="logo-container">
+                        <i class="fas fa-spa logo-icon"></i>
+                    </div>
+                    <span class="logo-font text-2xl font-bold text-gray-800">The Mind Pause</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/homepage.html" class="nav-link text-gray-600">Home</a>
+                    <a href="/meditationpage.html" class="nav-link text-gray-600">Meditations</a>
+                    <a href="/about.html" class="nav-link text-gray-600">About</a>
+                    <a href="/blog.html" class="nav-link text-gray-600">Blog</a>
+                    <a href="/contact.html" class="nav-link text-gray-600">Contact</a>
+                    <a href="/consultants.html" class="nav-link text-gray-600">Consultants</a> <!-- Added Consultants link -->
+                </div>
+                
+                <!-- Desktop Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-primary transition px-4 py-2" @click="showLoginModal = true">
+                        Login
+                    </button>
+                    <button class="btn-primary text-white px-6 py-2 rounded-full font-medium" @click="showSignupModal = true">
+                        Sign Up
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="showMobileMenu = !showMobileMenu" class="text-gray-600 hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div x-show="showMobileMenu" x-transition class="md:hidden mt-4 pb-4 mobile-menu">
+                <div class="flex flex-col space-y-3">
+                    <a href="homepage.html" class="nav-link text-gray-600 py-2">Home</a>
+                    <a href="meditationpage.html" class="nav-link text-gray-600 py-2">Meditations</a>
+                    <a href="about.html" class="nav-link text-gray-600 py-2">About</a>
+                    <a href="blog.html" class="nav-link text-gray-600 py-2">Blog</a>
+                    <a href="contact.html" class="nav-link text-gray-600 py-2">Contact</a>
+                    <a href="consultants.html" class="nav-link text-gray-600 py-2">Consultants</a> <!-- Added Consultants link -->
+                    <div class="flex flex-col space-y-3 pt-3 border-t border-gray-200 mt-3">
+                        <button class="text-gray-600 hover:text-primary transition px-4 py-2 text-left" @click="showLoginModal = true; showMobileMenu = false">
+                            Login
+                        </button>
+                        <button class="btn-primary text-white px-6 py-2 rounded-full font-medium text-center" @click="showSignupModal = true; showMobileMenu = false">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME / HERO SECTION (visible & fixed) -->
+    <section x-show="page==='home'" class="hero-bg min-h-screen flex items-center text-white" aria-label="hero">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="logo-font text-5xl md:text-7xl font-bold mb-6 fade-in hero-headline">
+                Find Your Inner Peace
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto fade-in">
+                Discover the power of mindfulness with guided meditations designed for modern life.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in">
+                <button @click="page='blog'" class="btn-white px-8 py-4 rounded-full font-semibold text-lg">
+                    Begin Your Journey
+                </button>
+                <button class="border-2 border-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-primary transition" @click="showSignupModal = true">
+                    Explore Meditations
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (keeps original vibe but clearer) -->
+    <section x-show="page==='home'" class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="logo-font text-4xl font-bold mb-4">Transform Your Mind</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Our carefully crafted meditation programs help you reduce stress, improve focus, and find lasting happiness.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stress Relief" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <div class="text-primary mb-4">
+                            <i class="fas fa-brain text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Stress Relief</h3>
+                        <p class="text-gray-600 mb-4">
+                            Learn techniques to calm your mind and release tension with our guided stress-reduction meditations.
+                        </p>
+                        <a href="stressfree.html" class="text-primary font-medium hover:underline">Learn More →</a>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-gray-50 rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Better Sleep" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <div class="text-primary mb-4">
+                            <i class="fas fa-moon text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Better Sleep</h3>
+                        <p class="text-gray-600 mb-4">
+                            Drift into peaceful slumber with our sleep meditations and relaxing bedtime stories.
+                        </p>
+                        <a href="#" class="text-primary font-medium hover:underline">Learn More →</a>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-gray-50 rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Focus & Clarity" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <div class="text-primary mb-4">
+                            <i class="fas fa-bullseye text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Focus & Clarity</h3>
+                        <p class="text-gray-600 mb-4">
+                            Enhance your concentration and mental clarity with our focus-enhancing meditation practices.
+                        </p>
+                        <a href="#" class="text-primary font-medium hover:underline">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG PAGE (new section with realistic posts) -->
+    <section x-show="page==='blog'" class="section-padding bg-white" aria-label="blog">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="logo-font text-4xl font-bold mb-4">From the Blog</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Mindfulness articles, guided practices, and real advice to deepen calm and focus.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+                <!-- Post 1 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow card-hover">
+                    <img src="https://images.unsplash.com/photo-1522206024047-9c925421675b?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Morning meditation" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500">Aug 8, 2025 · 4 min read</p>
+                        <h3 class="text-xl font-semibold my-2">5-Minute Morning Meditation to Start Your Day</h3>
+                        <p class="text-gray-600 mb-4">A gentle routine for busy mornings — calming breathwork, intention setting, and an energizing close.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-[var(--primary)] font-medium">Read more →</a>
+                            <div class="text-sm text-gray-500">by <span class="font-semibold">Sana</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow card-hover">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Mindfulness at work" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500">Jul 30, 2025 · 6 min read</p>
+                        <h3 class="text-xl font-semibold my-2">Mindfulness Practices for the Workplace</h3>
+                        <p class="text-gray-600 mb-4">Two-minute resets, focused breathing, and small rituals to keep your day centered and productive.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-[var(--primary)] font-medium">Read more →</a>
+                            <div class="text-sm text-gray-500">by <span class="font-semibold">Michael</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow card-hover">
+                    <img src="https://images.unsplash.com/photo-1526401485004-2aa5cb67c6b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Evening routine" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500">Jun 21, 2025 · 5 min read</p>
+                        <h3 class="text-xl font-semibold my-2">An Evening Ritual for Deep Sleep</h3>
+                        <p class="text-gray-600 mb-4">A short sequence of breathing and body scan to let go of the day's stress and invite restful sleep.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-[var(--primary)] font-medium">Read more →</a>
+                            <div class="text-sm text-gray-500">by <span class="font-semibold">Emma</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 4 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow card-hover">
+                    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Yoga and mindfulness" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500">May 05, 2025 · 7 min read</p>
+                        <h3 class="text-xl font-semibold my-2">Yoga and Mindfulness: Move with Intention</h3>
+                        <p class="text-gray-600 mb-4">How pairing movement and breath deepens awareness and restores balance.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-[var(--primary)] font-medium">Read more →</a>
+                            <div class="text-sm text-gray-500">by <span class="font-semibold">Riya</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 5 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow card-hover">
+                    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Mindful eating" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500">Apr 18, 2025 · 5 min read</p>
+                        <h3 class="text-xl font-semibold my-2">Mindful Eating: Be Present with Your Plate</h3>
+                        <p class="text-gray-600 mb-4">Slow down, taste more, and transform mealtimes into practice.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-[var(--primary)] font-medium">Read more →</a>
+                            <div class="text-sm text-gray-500">by <span class="font-semibold">Sam</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 6 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow card-hover">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Guided visualization" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500">Mar 2, 2025 · 8 min read</p>
+                        <h3 class="text-xl font-semibold my-2">A Guided Visualization to Reduce Anxiety</h3>
+                        <p class="text-gray-600 mb-4">A step-by-step visualization you can use anywhere to bring calm quickly.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-[var(--primary)] font-medium">Read more →</a>
+                            <div class="text-sm text-gray-500">by <span class="font-semibold">Aarti</span></div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (kept similar to original) -->
+    <section x-show="page==='home'" class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="logo-font text-4xl font-bold mb-4">What Our Community Says</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Join thousands who have transformed their lives through meditation.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "The Mind Pause has completely transformed my mornings. I start each day with clarity and purpose. The 10-minute meditations fit perfectly into my busy schedule."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">Sarah Johnson</p>
+                            <p class="text-sm text-gray-600">Marketing Executive</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "As someone who struggled with anxiety, I can't recommend this enough. The stress relief sessions have become my sanctuary. I feel more centered than ever before."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">Michael Chen</p>
+                            <p class="text-sm text-gray-600">Software Developer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "The sleep meditations are a game-changer! I've struggled with insomnia for years, and now I fall asleep peacefully every night. Thank you, Min Pause!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">Emma Williams</p>
+                            <p class="text-sm text-gray-600">Teacher</p>
+                        </div>
+                    </div>
+                </div>
+           </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section x-show="page==='home'" class="cta-gradient text-white">
+        <div class="container mx-auto px-6 py-20 text-center">
+            <h2 class="logo-font text-4xl font-bold mb-6">Start Your Meditation Journey Today</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">
+                Join our community and get 7 days of free access to all meditation programs
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-[var(--primary)] px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition" @click="showSignupModal = true">
+                    Start Free Trial
+                </button>
+               <button class="border-2 border-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-primary transition">
+                    View Pricing Plans
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer (KEPT EXACT AS YOUR ORIGINAL) -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="logo-container">
+                            <i class="fas fa-spa logo-icon"></i>
+                        </div>
+                        <span class="logo-font text-2xl font-bold text-white">The Mind Pause</span>
+                    </div>
+                    <p class="mb-4">
+                        Your journey to mindfulness starts here. Find peace, clarity, and joy through meditation.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="homepage.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="meditationpage.html" class="hover:text-white transition">Meditations</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Programs</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Beginner's Course</a></li>
+                        <li><a href="stressfree.html" class="hover:text-white transition">Stress Management</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sleep Better</a></li>
+                        <li><a href="#" class="hover:text-white transition">Mindful Living</a></li>
+                        <li><a href="#" class="hover:text-white transition">Advanced Practices</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>hello@theminpause.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>123 Mindful Street, Peace City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p>&copy; 2023 The Min Pause. All rights reserved. | <a href="#" class="hover:text-white transition">Privacy Policy</a> | <a href="#" class="hover:text-white transition">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal (KEPT ORIGINAL FUNCTIONALITY) -->
+    <div x-show="showLoginModal" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div x-show="showLoginModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity modal-backdrop" aria-hidden="true"></div>
+            
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            
+            <div x-show="showLoginModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full modal-content">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="logo-font text-2xl font-bold text-gray-900" id="modal-title">
+                                    Login to Your Account
+                                </h3>
+                                <button @click="showLoginModal = false" type="button" class="text-gray-400 hover:text-gray-500">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="mt-2">
+                                <form @submit.prevent="handleLogin">
+                                    <div class="mb-4">
+                                        <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                        <input type="email" id="login-email" x-model="loginForm.email" class="form-input w-full px-3 py-2 border border-gray-300 rounded-md" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                        <input type="password" id="login-password" x-model="loginForm.password" class="form-input w-full px-3 py-2 border border-gray-300 rounded-md" required>
+                                    </div>
+                                    <div class="flex items-center justify-between mb-6">
+                                        <div class="flex items-center">
+                                            <input id="remember-me" name="remember-me" type="checkbox" x-model="loginForm.remember" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                            <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                                        </div>
+                                        <div class="text-sm">
+                                            <a href="#" class="font-medium text-primary hover:text-primary-dark">Forgot your password?</a>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn-primary w-full py-2 px-4 rounded-md text-white font-medium">
+                                        Sign in
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <div class="mt-3 flex justify-center text-sm sm:mt-0 sm:ml-4">
+                        <p class="text-gray-600">
+                            Don't have an account? 
+                            <button @click="showLoginModal = false; showSignupModal = true" class="font-medium text-primary hover:text-primary-dark">
+                                Sign up
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal (kept original) -->
+    <div x-show="showSignupModal" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div x-show="showSignupModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity modal-backdrop" aria-hidden="true"></div>
+            
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            
+            <div x-show="showSignupModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full modal-content">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="logo-font text-2xl font-bold text-gray-900" id="modal-title">
+                                    Create Your Account
+                                </h3>
+                                <button @click="showSignupModal = false" type="button" class="text-gray-400 hover:text-gray-500">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="mt-2">
+                                <form @submit.prevent="validateSignup() && handleSignup()">
+                                    <div class="mb-4">
+                                        <label for="signup-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                        <input type="text" id="signup-name" x-model="signupForm.name" class="form-input w-full px-3 py-2 border border-gray-300 rounded-md" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="signup-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                        <input type="email" id="signup-email" x-model="signupForm.email" class="form-input w-full px-3 py-2 border border-gray-300 rounded-md" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="signup-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                        <input type="password" id="signup-password" x-model="signupForm.password" class="form-input w-full px-3 py-2 border border-gray-300 rounded-md" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="signup-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                                        <input type="password" id="signup-confirm-password" x-model="signupForm.confirmPassword" class="form-input w-full px-3 py-2 border border-gray-300 rounded-md" required>
+                                    </div>
+                                    <div class="mb-6">
+                                        <div class="flex items-center">
+                                            <input id="accept-terms" name="accept-terms" type="checkbox" x-model="signupForm.terms" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                            <label for="accept-terms" class="ml-2 block text-sm text-gray-700">
+                                                I agree to the <a href="#" class="text-primary hover:text-primary-dark">Terms and Conditions</a>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn-primary w-full py-2 px-4 rounded-md text-white font-medium">
+                                        Create Account
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <div class="mt-3 flex justify-center text-sm sm:mt-0 sm:ml-4">
+                        <p class="text-gray-600">
+                            Already have an account? 
+                            <button @click="showSignupModal = false; showLoginModal = true" class="font-medium text-primary hover:text-primary-dark">
+                                Sign in
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: fade-in observer, smooth-anchor, and small nav-to-section mapping (WITHOUT changing nav HTML) -->
+    <script>
+        // Fade in animation on scroll (kept your original)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+            // Smooth scrolling for anchor links (kept)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // --- NAV BEHAVIOR — keep nav HTML exact, but allow Home/Blog to switch sections
+            // Access Alpine root data
+            const alpineRoot = document.querySelector('body').__x.$data;
+
+            // Attach click listeners to nav links with text matching Home/Blog (without editing nav markup)
+            document.querySelectorAll('nav .nav-link').forEach(link => {
+                const text = (link.textContent || '').trim().toLowerCase();
+                if (text === 'home') {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        alpineRoot.showPage('home');
+                    });
+                } else if (text === 'blog') {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        alpineRoot.showPage('blog');
+                    });
+                }
+                // Note: 'Meditations' and 'About' point to separate pages in your original markup,
+                // so they keep their original hrefs (unchanged).
+            });
+
+            // Also attach to mobile menu nav items
+            document.querySelectorAll('.mobile-menu .nav-link').forEach(link => {
+                const text = (link.textContent || '').trim().toLowerCase();
+                if (text === 'home' || text === 'blog') {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        alpineRoot.showPage(text);
+                        alpineRoot.showMobileMenu = false;
+                    });
+                }
+            });
+
+            // Support direct linking via #blog, #home, #signup, #login in the URL
+            const h = location.hash.replace('#', '').toLowerCase();
+            if (h === 'blog' || h === 'home' || h === 'signup' || h === 'login') {
+                if (h === 'signup') {
+                    alpineRoot.showSignupModal = true;
+                } else if (h === 'login') {
+                    alpineRoot.showLoginModal = true;
+                } else {
+                    alpineRoot.showPage(h);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoga Program</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f8f9fa;
+    }
+    .logo-container {
+        text-align: center;
+        background-color: #cde3e0;
+        padding: 5px 0;
+    }
+    .logo-container img {
+        height: 100px;
+        width: 130px;
+    }
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+    .left-section {
+        flex: 1;
+        min-width: 280px;
+        max-width: 350px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        margin-right: 20px;
+    }
+    .left-section img {
+        width: 100%;
+        border-radius: 10px;
+    }
+    .consultant-info {
+        margin-top: 15px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .right-section {
+        flex: 2;
+        min-width: 300px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+    form input, form select, form textarea, form button {
+        margin-bottom: 12px;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    form button {
+        background: #6bbf73;
+        color: white;
+        cursor: pointer;
+        border: none;
+    }
+    form button:hover {
+        background: #5aa565;
+    }
+    .calendar-box {
+        margin-top: 20px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        text-align: center;
+    }
+    .chatbot {
+        margin-top: 20px;
+        background: #f1f1f1;
+        padding: 10px;
+        border-radius: 5px;
+        height: 200px;
+        overflow-y: auto;
+    }
+</style>
+</head>
+<body>
+
+<div class="logo-container">
+    <img src="LOGO3.png" alt="Meditation Logo">
+</div>
+
+<div class="container">
+    <!-- Left Section -->
+    <div class="left-section">
+        <img src="consultant.jpg" alt="Yoga Consultant">
+        <div class="consultant-info">
+            <h3>Priya Sharma</h3>
+            <p><strong>Experience:</strong> 10 Years in Yoga & Meditation</p>
+            <p><strong>Specialties:</strong> Hatha Yoga, Mindfulness, Stress Relief</p>
+            <p><strong>Contact:</strong> priya@yogacenter.com</p>
+        </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right-section">
+        <h2>Book an Appointment</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <select>
+                <option>Select Session Type</option>
+                <option>Hatha Yoga</option>
+                <option>Meditation</option>
+                <option>Breathing Exercises</option>
+            </select>
+            <input type="date" required>
+            <textarea placeholder="Additional Notes"></textarea>
+            <button type="submit">Book Now</button>
+        </form>
+
+        <!-- Calendar -->
+        <div class="calendar-box">
+            📅 <strong>Upcoming Availability</strong>
+            <p>Monday - Friday: 7 AM - 9 AM</p>
+            <p>Saturday: 8 AM - 10 AM</p>
+        </div>
+
+        <!-- Chatbot -->
+        <div class="chatbot">
+            💬 Chatbot: Hello! How can I help you today?<br>
+            (Chatbot integration can be added here.)
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

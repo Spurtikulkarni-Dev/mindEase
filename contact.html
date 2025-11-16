@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meditation • Contact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-emerald-50 to-white text-slate-800">
+  <main class="max-w-3xl mx-auto p-6">
+    <header class="mb-8">
+      <h1 class="text-3xl font-extrabold">Contact Us</h1>
+      <p class="mt-2 text-slate-600">Have a question, want to join a session, or share feedback? Send us a message and we'll get back to you.</p>
+    </header>
+
+    <!-- Contact form powered by Alpine.js -->
+    <section x-data="contactForm()" x-init="init()" class="bg-white shadow-lg rounded-2xl p-6">
+
+      <!-- Success / error banners -->
+      <template x-if="status === 'success'">
+        <div class="mb-4 p-3 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800">
+          ✅ Your message was sent successfully. We'll reply as soon as we can.
+        </div>
+      </template>
+      <template x-if="status === 'error'">
+        <div class="mb-4 p-3 rounded-md bg-rose-50 border border-rose-200 text-rose-800">
+          ❌ Oops — something went wrong while sending. Your message is saved locally. Please try again later.
+        </div>
+      </template>
+
+      <form @submit.prevent="submit" novalidate autocomplete="on" class="space-y-4">
+
+        <!-- Name -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Full name</label>
+          <input x-model="form.name" @input="validateName" type="text" name="name" required
+                 class="mt-1 block w-full rounded-lg border-gray-200 shadow-sm focus:ring-2 focus:ring-emerald-200 focus:border-emerald-400" placeholder="Your full name">
+          <p x-show="errors.name" x-text="errors.name" class="mt-1 text-xs text-rose-600"></p>
+        </div>
+
+        <!-- Mobile -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Mobile number</label>
+          <div class="mt-1 relative">
+            <input x-model="form.mobile" @input="formatPhone" type="tel" name="mobile" inputmode="tel" required
+                   placeholder="+91 98765 43210" class="block w-full rounded-lg border-gray-200 shadow-sm px-3 py-2 focus:ring-2 focus:ring-emerald-200 focus:border-emerald-400">
+          </div>
+          <p x-show="errors.mobile" x-text="errors.mobile" class="mt-1 text-xs text-rose-600"></p>
+        </div>
+
+        <!-- Information about customer (select + conditional fields) -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700">About you</label>
+          <select x-model="form.customerInfo.type" @change="onTypeChange" class="mt-1 block w-full rounded-lg border-gray-200 shadow-sm px-3 py-2">
+            <option value="new">I'm new to meditation</option>
+            <option value="experienced">Experienced meditator</option>
+            <option value="pregnant">Pregnant / prenatal</option>
+            <option value="student">Student</option>
+            <option value="other">Other (tell us)</option>
+          </select>
+
+          <template x-if="form.customerInfo.type === 'other'">
+            <div class="mt-3">
+              <input x-model="form.customerInfo.other" type="text" placeholder="Short description" class="block w-full rounded-lg border-gray-200 shadow-sm px-3 py-2" />
+            </div>
+          </template>
+
+        </div>
+
+        <!-- Cost / budget field -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Cost / Budget (optional)</label>
+          <div class="mt-1 grid grid-cols-3 gap-2">
+            <input x-model.number="form.budgetMin" type="number" min="0" placeholder="Min (₹)" class="col-span-1 rounded-lg border-gray-200 shadow-sm px-3 py-2">
+            <input x-model.number="form.budgetMax" type="number" min="0" placeholder="Max (₹)" class="col-span-1 rounded-lg border-gray-200 shadow-sm px-3 py-2">
+            <select x-model="form.budgetFrequency" class="col-span-1 rounded-lg border-gray-200 shadow-sm px-3 py-2">
+              <option value="session">per session</option>
+              <option value="month">per month</option>
+              <option value="course">per course</option>
+            </select>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Use this to tell us how much you'd like to spend — helps us suggest the right program.</p>
+        </div>
+
+        <!-- Message -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Message</label>
+          <textarea x-model="form.message" @input="updateCharCount" name="message" rows="5" maxlength="1000"
+                    class="mt-1 block w-full rounded-lg border-gray-200 shadow-sm px-3 py-2 resize-y focus:ring-2 focus:ring-emerald-200 focus:border-emerald-400" placeholder="Tell us how we can help — include goals, challenges, timings..."></textarea>
+          <div class="mt-1 flex items-center justify-between text-xs text-slate-500">
+            <p x-text="charCount + ' / 1000 characters'">0 / 1000 characters</p>
+            <p x-show="errors.message" x-text="errors.message" class="text-rose-600"></p>
+          </div>
+        </div>
+
+        <!-- Privacy and spam deterrents -->
+        <div class="flex items-start gap-3">
+          <label class="flex items-center gap-2 text-sm">
+            <input x-model="form.acceptPrivacy" type="checkbox" class="rounded text-emerald-600 focus:ring-emerald-300">
+            <span>I agree to receive replies and program info (privacy respected).</span>
+          </label>
+        </div>
+        <p class="text-xs text-slate-400">We do not share your personal data. By contacting us you accept our privacy policy.</p>
+
+        <!-- Honeypot (hidden) to catch bots -->
+        <input type="text" name="nickname" style="display:none" tabindex="-1" autocomplete="off" x-model="form.honeypot">
+
+        <!-- Action buttons -->
+        <div class="flex items-center gap-3">
+          <button :disabled="submitting" type="submit" class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 text-white px-4 py-2 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-300">
+            <template x-if="!submitting">Send message</template>
+            <template x-if="submitting">Sending...</template>
+          </button>
+
+          <button type="button" @click="saveDraft" class="rounded-lg border border-gray-200 px-3 py-2 text-sm">Save draft</button>
+
+          <button type="button" @click="resetForm" class="ml-auto text-sm text-slate-600">Reset</button>
+        </div>
+
+      </form>
+
+      <!-- Small help text -->
+      <footer class="mt-6 text-xs text-slate-500">
+        Tip: for faster replies include your timezone and preferred times for sessions.
+      </footer>
+
+    </section>
+  </main>
+
+  <script>
+  function contactForm(){
+    return {
+      submitting: false,
+      status: '', // '', 'success', 'error'
+      charCount: 0,
+      form: {
+        name: '',
+        mobile: '',
+        customerInfo: { type: 'new', other: '' },
+        budgetMin: null,
+        budgetMax: null,
+        budgetFrequency: 'session',
+        message: '',
+        acceptPrivacy: false,
+        honeypot: ''
+      },
+      errors: {},
+
+      init(){
+        // load local draft if exists
+        const draft = localStorage.getItem('meditation_contact_draft')
+        if(draft){
+          try{
+            const data = JSON.parse(draft)
+            this.form = Object.assign(this.form, data)
+            this.charCount = this.form.message ? this.form.message.length : 0
+          }catch(e){/* ignore */}
+        }
+      },
+
+      validateName(){
+        this.errors.name = ''
+        if(!this.form.name || this.form.name.trim().length < 2) this.errors.name = 'Please enter your full name.'
+      },
+
+      validateMobile(){
+        this.errors.mobile = ''
+        const raw = this.form.mobile.replace(/[^0-9]/g,'')
+        // basic checks: at least 10 digits
+        if(!raw || raw.length < 10) this.errors.mobile = 'Enter a valid mobile number (at least 10 digits).'
+      },
+
+      validateMessage(){
+        this.errors.message = ''
+        if(!this.form.message || this.form.message.trim().length < 10) this.errors.message = 'Please enter a short message (min 10 characters).'
+      },
+
+      validateAll(){
+        this.validateName();
+        this.validateMobile();
+        this.validateMessage();
+        if(!this.form.acceptPrivacy) this.errors.privacy = 'You must agree to receive replies.'
+        else delete this.errors.privacy
+
+        // ensure not a bot
+        if(this.form.honeypot && this.form.honeypot.trim().length) this.errors.honeypot = 'Spam detected.'
+        else delete this.errors.honeypot
+
+        return Object.keys(this.errors).length === 0
+      },
+
+      formatPhone(){
+        // simple formatting for display, keep only digits and optionally +
+        let v = this.form.mobile
+        v = v.replace(/[A-Za-z]/g, '')
+        // keep plus sign at start
+        const plus = v.trim().startsWith('+') ? '+' : ''
+        v = v.replace(/[^0-9]/g, '')
+        if(v.length > 2 && v.length <= 12){
+          // group roughly for readability
+          if(plus === '+') this.form.mobile = plus + v.slice(0,2) + ' ' + v.slice(2)
+          else if(v.length===10) this.form.mobile = '+91 ' + v.slice(0,5) + ' ' + v.slice(5)
+          else this.form.mobile = v
+        } else {
+          this.form.mobile = (plus?'+':'') + v
+        }
+      },
+
+      updateCharCount(){
+        this.charCount = this.form.message ? this.form.message.length : 0
+        if(this.charCount > 1000) this.form.message = this.form.message.slice(0,1000)
+      },
+
+      onTypeChange(){
+        // clear 'other' when not selected
+        if(this.form.customerInfo.type !== 'other') this.form.customerInfo.other = ''
+      },
+
+      saveDraft(){
+        const payload = Object.assign({}, this.form)
+        // small safety: don't save honeypot
+        payload.honeypot = ''
+        localStorage.setItem('meditation_contact_draft', JSON.stringify(payload))
+        this.status = ''
+        alert('Draft saved locally in your browser.')
+      },
+
+      resetForm(){
+        if(!confirm('Reset the form? This will clear your inputs.')) return
+        this.form = { name: '', mobile: '', customerInfo: {type:'new', other:''}, budgetMin:null, budgetMax:null, budgetFrequency:'session', message:'', acceptPrivacy:false, honeypot:'' }
+        this.errors = {}
+        this.status = ''
+        this.charCount = 0
+      },
+
+      async submit(){
+        this.submitting = true
+        this.status = ''
+        // run validations
+        this.validateAll()
+        if(!this.validateAll()){
+          this.submitting = false
+          this.status = 'error'
+          return
+        }
+
+        // prepare payload
+        const data = {
+          name: this.form.name.trim(),
+          mobile: this.form.mobile.trim(),
+          about: this.form.customerInfo,
+          budget: {min:this.form.budgetMin, max:this.form.budgetMax, freq:this.form.budgetFrequency},
+          message: this.form.message.trim(),
+          acceptedPrivacy: !!this.form.acceptPrivacy,
+          submittedAt: new Date().toISOString()
+        }
+
+        try{
+          // Attempt to POST to a placeholder endpoint. Replace URL with your API endpoint.
+          const resp = await fetch('https://example.com/api/contact', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+          })
+
+          if(!resp.ok){
+            // fallback: save locally
+            localStorage.setItem('meditation_contact_draft_' + Date.now(), JSON.stringify(data))
+            throw new Error('Network or server error')
+          }
+
+          // success
+          this.status = 'success'
+          // clear main draft
+          localStorage.removeItem('meditation_contact_draft')
+          this.form.message = ''
+
+        }catch(err){
+          console.error(err)
+          this.status = 'error'
+        }finally{
+          this.submitting = false
+        }
+      }
+    }
+  }
+  </script>
+
+</body>
+</html>

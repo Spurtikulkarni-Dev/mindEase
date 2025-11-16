@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>The Mind Pause - Mindful Meditation (All-in-one)</title>
+
+    <!-- Tailwind + Alpine + FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- kept your original styles (colors, fonts, hero-bg etc) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        :root {
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation (KEPT EXACT AS YOUR ORIGINAL) -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="logo-container">
+                        <i class="fas fa-spa logo-icon"></i>
+                    </div>
+                    <span class="logo-font text-2xl font-bold text-gray-800">The Mind Pause</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="homepage.html" class="nav-link text-gray-600">Home</a>
+                    <a href="meditationpage.html" class="nav-link text-gray-600">Meditations</a>
+                    <a href="about.html" class="nav-link text-gray-600">About</a>
+                    <a href="blog.html" class="nav-link text-gray-600">Blog</a>
+                    <a href="contact.html" class="nav-link text-gray-600">Contact</a>
+                </div>
+                
+                <!-- Desktop Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-primary transition px-4 py-2" @click="showLoginModal = true">
+                        Login
+                    </button>
+                    <button class="btn-primary text-white px-6 py-2 rounded-full font-medium" @click="showSignupModal = true">
+                        Sign Up
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="showMobileMenu = !showMobileMenu" class="text-gray-600 hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div x-show="showMobileMenu" x-transition class="md:hidden mt-4 pb-4 mobile-menu">
+                <div class="flex flex-col space-y-3">
+                    <a href="homepage.html" class="nav-link text-gray-600 py-2">Home</a>
+                    <a href="meditationpage.html" class="nav-link text-gray-600 py-2">Meditations</a>
+                    <a href="about.html" class="nav-link text-gray-600 py-2">About</a>
+                    <a href="blog.html" class="nav-link text-gray-600 py-2">Blog</a>
+                    <a href="contact.html" class="nav-link text-gray-600 py-2">Contact</a>
+                    <div class="flex flex-col space-y-3 pt-3 border-t border-gray-200 mt-3">
+                        <button class="text-gray-600 hover:text-primary transition px-4 py-2 text-left" @click="showLoginModal = true; showMobileMenu = false">
+                            Login
+                        </button>
+                        <button class="btn-primary text-white px-6 py-2 rounded-full font-medium text-center" @click="showSignupModal = true; showMobileMenu = false">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Discover the Science of Better Sleep</h1>
+            <p class="text-xl max-w-2xl mx-auto mb-10 fade-in">Learn how meditation transforms your sleep quality and overall well-being</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in">
+                <button class="bg-white text-purple-700 hover:bg-gray-100 px-8 py-3 rounded-full font-medium transition duration-300">
+                    Explore Articles
+                </button>
+                <button class="bg-transparent border-2 border-white hover:bg-white hover:text-purple-700 px-8 py-3 rounded-full font-medium transition duration-300">
+                    Watch Videos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">How Meditation Improves Your Sleep</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Discover the powerful ways meditation transforms your sleep quality and overall health</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="text-center p-6 rounded-lg bg-purple-50 card-hover fade-in">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-brain text-2xl meditation-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Reduces Stress</h3>
+                    <p class="text-gray-600">Lowers cortisol levels and calms the nervous system, preparing your body for rest</p>
+                </div>
+                
+                <!-- Benefit 2 -->
+                <div class="text-center p-6 rounded-lg bg-purple-50 card-hover fade-in">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-moon text-2xl meditation-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Regulates Sleep Cycles</h3>
+                    <p class="text-gray-600">Helps synchronize your circadian rhythm for more consistent sleep patterns</p>
+                </div>
+                
+                <!-- Benefit 3 -->
+                <div class="text-center p-6 rounded-lg bg-purple-50 card-hover fade-in">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-2xl meditation-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Lowers Heart Rate</h3>
+                    <p class="text-gray-600">Activates the parasympathetic nervous system to slow heart rate and breathing</p>
+                </div>
+                
+                <!-- Benefit 4 -->
+                <div class="text-center p-6 rounded-lg bg-purple-50 card-hover fade-in">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cloud text-2xl meditation-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Quiets Mental Chatter</h3>
+                    <p class="text-gray-600">Reduces rumination and anxious thoughts that keep you awake at night</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://images.unsplash.com/photo-1545205597-7899d8abf0e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Meditation for sleep" class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">The Science Behind Meditation & Sleep</h2>
+                    <div class="space-y-6">
+                        <div class="fade-in">
+                            <h3 class="text-xl font-semibold mb-2 flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                Stress Reduction
+                            </h3>
+                            <p class="text-gray-600">Meditation lowers cortisol levels by up to 30%, reducing the physiological stress response that interferes with sleep.</p>
+                        </div>
+                        <div class="fade-in">
+                            <h3 class="text-xl font-semibold mb-2 flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                Melatonin Production
+                            </h3>
+                            <p class="text-gray-600">Regular meditation practice can increase melatonin production by up to 98%, helping regulate your sleep-wake cycle.</p>
+                        </div>
+                        <div class="fade-in">
+                            <h3 class="text-xl font-semibold mb-2 flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                Brain Wave Regulation
+                            </h3>
+                            <p class="text-gray-600">Meditation helps transition brain waves from active beta waves to relaxed alpha and theta waves, preparing your mind for sleep.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Latest Articles & Resources</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our collection of articles, guides, and tips for better sleep through meditation</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover fade-in">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Meditation techniques" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>May 15, 2023</span>
+                            <span class="mx-2">•</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">5 Meditation Techniques for Deep Sleep</h3>
+                        <p class="text-gray-600 mb-4">Discover proven meditation techniques that help you fall asleep faster and enjoy deeper, more restorative sleep.</p>
+                        <a href="#" class="text-purple-600 font-medium hover:text-purple-800 transition">Read More →</a>
+                    </div>
+                </div>
+                
+                <!-- Blog 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover fade-in">
+                    <img src="https://images.unsplash.com/photo-1596727146576-8d5a36fcb9a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Stress and sleep" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>April 28, 2023</span>
+                            <span class="mx-2">•</span>
+                            <span>7 min read</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Breaking the Stress-Sleep Cycle</h3>
+                        <p class="text-gray-600 mb-4">Learn how stress impacts your sleep and how meditation can break this vicious cycle for better rest.</p>
+                        <a href="#" class="text-purple-600 font-medium hover:text-purple-800 transition">Read More →</a>
+                    </div>
+                </div>
+                
+                <!-- Blog 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover fade-in">
+                    <img src="https://images.unsplash.com/photo-1511306427438-2a7b194c4e63?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sleep environment" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>April 12, 2023</span>
+                            <span class="mx-2">•</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Creating the Perfect Sleep Sanctuary</h3>
+                        <p class="text-gray-600 mb-4">Transform your bedroom into a meditation-friendly space that promotes deep, restful sleep every night.</p>
+                        <a href="#" class="text-purple-600 font-medium hover:text-purple-800 transition">Read More →</a>
+                    </div>
+                </div>
+                
+                <!-- Blog 4 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover fade-in">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Breathing exercises" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>March 30, 2023</span>
+                            <span class="mx-2">•</span>
+                            <span>4 min read</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Breathing Exercises for Instant Relaxation</h3>
+                        <p class="text-gray-600 mb-4">Master these simple breathing techniques to calm your nervous system and prepare your body for sleep.</p>
+                        <a href="#" class="text-purple-600 font-medium hover:text-purple-800 transition">Read More →</a>
+                    </div>
+                </div>
+                
+                <!-- Blog 5 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover fade-in">
+                    <img src="https://images.unsplash.com/photo-1506126613408-cca07d5b1561?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sleep routine" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>March 18, 2023</span>
+                            <span class="mx-2">•</span>
+                            <span>8 min read</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Building a Sleep Routine That Works</h3>
+                        <p class="text-gray-600 mb-4">Create a consistent bedtime routine incorporating meditation for lasting improvements in sleep quality.</p>
+                        <a href="#" class="text-purple-600 font-medium hover:text-purple-800 transition">Read More →</a>
+                    </div>
+                </div>
+                
+                <!-- Blog 6 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover fade-in">
+                    <img src="https://images.unsplash.com/photo-1534367507874-8a2b96dcaa75?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mindfulness" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>March 5, 2023</span>
+                            <span class="mx-2">•</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Mindfulness Practices for Better Sleep</h3>
+                        <p class="text-gray-600 mb-4">Learn how mindfulness meditation can help you stay present and reduce nighttime anxiety for peaceful sleep.</p>
+                        <a href="#" class="text-purple-600 font-medium hover:text-purple-800 transition">Read More →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-full font-medium transition duration-300">
+                    View All Articles
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="py-16 md:py-24 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Real Stories, Real Results</h2>
+                <p class="text-purple-100 max-w-2xl mx-auto">Hear from people who transformed their sleep through meditation</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Sarah Johnson</h4>
+                            <div class="flex text-yellow-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"After years of insomnia, I finally found relief through meditation. I now fall asleep within 15 minutes and stay asleep all night. This has been life-changing!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Michael Chen</h4>
+                            <div class="flex text-yellow-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"The stress relief from meditation has been incredible. My work anxiety used to keep me up all night, but now I sleep peacefully and wake up refreshed."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Emma Rodriguez</h4>
+                            <div class="flex text-yellow-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"I was skeptical at first, but after just two weeks of meditation, my sleep quality improved dramatically. I feel more rested and energetic during the day."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-purple-700 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Start Your Journey to Better Sleep Today</h2>
+            <p class="text-xl max-w-2xl mx-auto mb-8">Join thousands who have transformed their sleep with our guided meditations</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-purple-700 hover:bg-gray-100 px-8 py-3 rounded-full font-medium transition duration-300">
+                    Start Free Trial
+                </button>
+                <button class="bg-transparent border-2 border-white hover:bg-white hover:text-purple-700 px-8 py-3 rounded-full font-medium transition duration-300">
+                    View Pricing
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-spa text-white text-xl"></i>
+                        </div>
+                        <span class="text-xl font-semibold">SleepWell</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Transform your sleep and wake up refreshed with our guided meditations and sleep stories.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Explore</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Meditations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sleep Stories</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Breathing Exercises</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Soundscapes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sleep Science</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2023 SleepWell. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fade in animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

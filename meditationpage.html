@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditation Sessions - Find Your Inner Peace</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Sky blue gradient */
+        .sky-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800" x-data="meditationApp()">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Brand -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-spa text-2xl text-sky-500 mr-2"></i>
+                        <span class="text-xl font-bold text-gray-800">MindfulSpace</span>
+                    </div>
+                    
+                    <!-- Desktop Navigation Links -->
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="/homepage.html" class="text-sky-600 hover:text-sky-800 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                Home
+                            </a>
+                            <a href="/stressfree.html" class="text-gray-700 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                Sessions
+                            </a>
+                            <a href="/paiduser.html" class="text-gray-700 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                Programs
+                            </a>
+                            <!-- <a href="/homepage.html" class="text-gray-700 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                Teachers
+                            </a>
+                            <a href="/about.html" class="text-gray-700 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                About
+                            </a> -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right side buttons -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search button for mobile -->
+                    <button class="md:hidden text-gray-600 hover:text-sky-600">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    
+                    <!-- Login/Signup buttons -->
+                    <button class="hidden md:block text-gray-700 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        Login
+                    </button>
+                    <button class="sky-gradient text-white px-4 py-2 rounded-md text-sm font-medium hover:opacity-90 transition-opacity">
+                        Sign Up
+                    </button>
+                    
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden text-gray-600 hover:text-sky-600" @click="mobileMenuOpen = !mobileMenuOpen">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div x-show="mobileMenuOpen" x-transition class="md:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" class="text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#" class="text-gray-700 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Sessions</a>
+                <a href="#" class="text-gray-700 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Programs</a>
+                <a href="#" class="text-gray-700 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Teachers</a>
+                <a href="#" class="text-gray-700 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#" class="text-gray-700 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-purple-600 to-indigo-700 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-spa text-3xl mr-3"></i>
+                    <h1 class="text-2xl md:text-3xl font-bold">Meditation Sessions</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            placeholder="Search meditations..." 
+                            class="px-4 py-2 rounded-full bg-indigo-800 text-white placeholder-indigo-200 focus:outline-none focus:ring-2 focus:ring-sky-300"
+                            x-model="searchQuery"
+                        >
+                        <i class="fas fa-search absolute right-3 top-3 text-indigo-200"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="mb-12 bg-gradient-to-r from-sky-400 to-sky-600 rounded-xl p-8 text-white shadow-lg">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Find Your Inner Peace</h2>
+                <p class="text-lg mb-6">Discover our collection of guided meditations designed to help you relax, focus, and find balance in your daily life.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-4 flex-1 min-w-[150px]">
+                        <i class="fas fa-brain text-3xl mb-2"></i>
+                        <h3 class="font-semibold">Mindfulness</h3>
+                        <p class="text-sm">Stay present</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-4 flex-1 min-w-[150px]">
+                        <i class="fas fa-moon text-3xl mb-2"></i>
+                        <h3 class="font-semibold">Sleep</h3>
+                        <p class="text-sm">Rest better</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-4 flex-1 min-w-[150px]">
+                        <i class="fas fa-heart text-3xl mb-2"></i>
+                        <h3 class="font-semibold">Anxiety Relief</h3>
+                        <p class="text-sm">Find calm</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters Section -->
+        <section class="mb-8 bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-semibold mb-4">Filter Meditations</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Category Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <select 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        x-model="filters.category"
+                    >
+                        <option value="">All Categories</option>
+                        <option value="mindfulness">Mindfulness</option>
+                        <option value="sleep">Sleep</option>
+                        <option value="anxiety">Anxiety Relief</option>
+                        <option value="focus">Focus</option>
+                        <option value="breathing">Breathing</option>
+                    </select>
+                </div>
+                
+                <!-- Duration Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Duration</label>
+                    <select 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        x-model="filters.duration"
+                    >
+                        <option value="">Any Duration</option>
+                        <option value="5">5 minutes</option>
+                        <option value="10">10 minutes</option>
+                        <option value="15">15 minutes</option>
+                        <option value="20">20 minutes</option>
+                        <option value="30">30+ minutes</option>
+                    </select>
+                </div>
+                
+                <!-- Difficulty Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Difficulty</label>
+                    <select 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        x-model="filters.difficulty"
+                    >
+                        <option value="">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mt-4 flex justify-end">
+                <button 
+                    @click="resetFilters()"
+                    class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors"
+                >
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Count -->
+        <div class="mb-4 flex justify-between items-center">
+            <p class="text-gray-600">
+                Showing <span x-text="filteredMeditations.length"></span> of <span x-text="meditations.length"></span> meditations
+            </p>
+            <div class="flex items-center">
+                <span class="mr-2 text-gray-600">View:</span>
+                <button 
+                    @click="viewMode = 'grid'" 
+                    :class="{'bg-sky-600 text-white': viewMode === 'grid', 'bg-gray-200 text-gray-700': viewMode !== 'grid'}"
+                    class="px-3 py-1 rounded-l-md"
+                >
+                    <i class="fas fa-th"></i>
+                </button>
+                <button 
+                    @click="viewMode = 'list'" 
+                    :class="{'bg-sky-600 text-white': viewMode === 'list', 'bg-gray-200 text-gray-700': viewMode !== 'list'}"
+                    class="px-3 py-1 rounded-r-md border-l border-gray-300"
+                >
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Meditation Cards Grid View -->
+        <div x-show="viewMode === 'grid'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <template x-for="(meditation, index) in filteredMeditations" :key="meditation.id">
+                <div 
+                    class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 fade-in"
+                    :style="`animation-delay: ${index * 0.05}s`"
+                >
+                    <div class="relative">
+                        <img 
+                            :src="`https://picsum.photos/seed/${meditation.id}/400/200.jpg`" 
+                            :alt="meditation.title"
+                            class="w-full h-48 object-cover"
+                        >
+                        <div class="absolute top-4 right-4 bg-black bg-opacity-50 text-white px-2 py-1 rounded-md text-sm">
+                            <i class="far fa-clock mr-1"></i>
+                            <span x-text="meditation.duration + ' min'"></span>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span 
+                                class="inline-block px-2 py-1 rounded-md text-xs font-medium"
+                                :class="{
+                                    'bg-sky-100 text-sky-800': meditation.category === 'mindfulness',
+                                    'bg-indigo-100 text-indigo-800': meditation.category === 'sleep',
+                                    'bg-green-100 text-green-800': meditation.category === 'anxiety',
+                                    'bg-yellow-100 text-yellow-800': meditation.category === 'focus',
+                                    'bg-purple-100 text-purple-800': meditation.category === 'breathing'
+                                }"
+                                x-text="meditation.category.charAt(0).toUpperCase() + meditation.category.slice(1)"
+                            ></span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2" x-text="meditation.title"></h3>
+                        <p class="text-gray-600 mb-4" x-text="meditation.description"></p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <span 
+                                    class="inline-block px-2 py-1 rounded-md text-xs font-medium"
+                                    :class="{
+                                        'bg-green-100 text-green-800': meditation.difficulty === 'beginner',
+                                        'bg-yellow-100 text-yellow-800': meditation.difficulty === 'intermediate',
+                                        'bg-red-100 text-red-800': meditation.difficulty === 'advanced'
+                                    }"
+                                    x-text="meditation.difficulty.charAt(0).toUpperCase() + meditation.difficulty.slice(1)"
+                                ></span>
+                            </div>
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <span class="ml-1 text-gray-600" x-text="meditation.rating"></span>
+                            </div>
+                        </div>
+                        
+                        <button 
+                            @click="playMeditation(meditation)"
+                            class="w-full bg-gradient-to-r from-sky-500 to-sky-600 text-white py-2 rounded-md hover:from-sky-600 hover:to-sky-700 transition-all duration-300 flex items-center justify-center"
+                        >
+                            <i class="fas fa-play mr-2"></i>
+                            Play Now
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Meditation List View -->
+        <div x-show="viewMode === 'list'" class="bg-white rounded-lg shadow-md overflow-hidden">
+            <template x-for="(meditation, index) in filteredMeditations" :key="meditation.id">
+                <div 
+                    class="border-b border-gray-200 p-6 hover:bg-gray-50 transition-colors duration-200 fade-in"
+                    :style="`animation-delay: ${index * 0.05}s`"
+                >
+                    <div class="flex flex-col md:flex-row">
+                        <div class="md:w-1/4 mb-4 md:mb-0">
+                            <img 
+                                :src="`https://picsum.photos/seed/${meditation.id}/300/200.jpg`" 
+                                :alt="meditation.title"
+                                class="w-full h-40 object-cover rounded-md"
+                            >
+                        </div>
+                        
+                        <div class="md:w-3/4 md:pl-6">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start">
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2" x-text="meditation.title"></h3>
+                                    <p class="text-gray-600 mb-3" x-text="meditation.description"></p>
+                                    
+                                    <div class="flex flex-wrap gap-2 mb-3">
+                                        <span 
+                                            class="inline-block px-2 py-1 rounded-md text-xs font-medium"
+                                            :class="{
+                                                'bg-sky-100 text-sky-800': meditation.category === 'mindfulness',
+                                                'bg-indigo-100 text-indigo-800': meditation.category === 'sleep',
+                                                'bg-green-100 text-green-800': meditation.category === 'anxiety',
+                                                'bg-yellow-100 text-yellow-800': meditation.category === 'focus',
+                                                'bg-purple-100 text-purple-800': meditation.category === 'breathing'
+                                            }"
+                                            x-text="meditation.category.charAt(0).toUpperCase() + meditation.category.slice(1)"
+                                        ></span>
+                                        
+                                        <span 
+                                            class="inline-block px-2 py-1 rounded-md text-xs font-medium"
+                                            :class="{
+                                                'bg-green-100 text-green-800': meditation.difficulty === 'beginner',
+                                                'bg-yellow-100 text-yellow-800': meditation.difficulty === 'intermediate',
+                                                'bg-red-100 text-red-800': meditation.difficulty === 'advanced'
+                                            }"
+                                            x-text="meditation.difficulty.charAt(0).toUpperCase() + meditation.difficulty.slice(1)"
+                                        ></span>
+                                        
+                                        <span class="inline-block px-2 py-1 bg-gray-100 text-gray-800 rounded-md text-xs font-medium">
+                                            <i class="far fa-clock mr-1"></i>
+                                            <span x-text="meditation.duration + ' min'"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center mt-4 md:mt-0">
+                                    <div class="flex items-center text-yellow-500 mr-4">
+                                        <i class="fas fa-star"></i>
+                                        <span class="ml-1 text-gray-600" x-text="meditation.rating"></span>
+                                    </div>
+                                    
+                                    <button 
+                                        @click="playMeditation(meditation)"
+                                        class="bg-gradient-to-r from-sky-500 to-sky-600 text-white px-4 py-2 rounded-md hover:from-sky-600 hover:to-sky-700 transition-all duration-300 flex items-center"
+                                    >
+                                        <i class="fas fa-play mr-2"></i>
+                                        Play
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- No Results Message -->
+        <div x-show="filteredMeditations.length === 0" class="bg-white rounded-lg shadow-md p-12 text-center">
+            <i class="fas fa-search text-5xl text-gray-300 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">No meditations found</h3>
+            <p class="text-gray-600 mb-4">Try adjusting your filters or search query</p>
+            <button 
+                @click="resetFilters()"
+                class="px-4 py-2 bg-sky-600 text-white rounded-md hover:bg-sky-700 transition-colors"
+            >
+                Reset Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-spa text-2xl mr-2 text-sky-400"></i>
+                        <span class="text-xl font-semibold">Meditation Sessions</span>
+                    </div>
+                    <p class="mt-2 text-gray-400">Find your inner peace</p>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-sky-400 transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-sky-400 transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-sky-400 transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-sky-400 transition-colors">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Meditation Sessions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Player Modal -->
+    <div 
+        x-show="showPlayer" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+        @click.self="showPlayer = false"
+    >
+        <div 
+            x-show="showPlayer"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform scale-90"
+            x-transition:enter-end="opacity-100 transform scale-100"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100 transform scale-100"
+            x-transition:leave-end="opacity-0 transform scale-90"
+            class="bg-white rounded-lg shadow-xl max-w-md w-full"
+        >
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-semibold" x-text="currentMeditation ? currentMeditation.title : ''"></h3>
+                    <button @click="showPlayer = false" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="mb-6">
+                    <img 
+                        :src="currentMeditation ? `https://picsum.photos/seed/${currentMeditation.id}/400/200.jpg` : ''" 
+                        :alt="currentMeditation ? currentMeditation.title : ''"
+                        class="w-full h-48 object-cover rounded-md"
+                    >
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex justify-between text-sm text-gray-600 mb-1">
+                        <span>0:00</span>
+                        <span x-text="currentMeditation ? formatTime(currentMeditation.duration * 60) : '0:00'"></span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-sky-600 h-2 rounded-full" style="width: 35%"></div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center space-x-6 mb-6">
+                    <button class="text-gray-600 hover:text-sky-600">
+                        <i class="fas fa-backward text-xl"></i>
+                    </button>
+                    <button class="bg-sky-600 text-white w-14 h-14 rounded-full flex items-center justify-center hover:bg-sky-700">
+                        <i class="fas fa-play text-xl"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-sky-600">
+                        <i class="fas fa-forward text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="text-center">
+                    <button 
+                        @click="showPlayer = false"
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors"
+                    >
+                        Close Player
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function meditationApp() {
+            return {
+                viewMode: 'grid',
+                searchQuery: '',
+                showPlayer: false,
+                mobileMenuOpen: false,
+                currentMeditation: null,
+                filters: {
+                    category: '',
+                    duration: '',
+                    difficulty: ''
+                },
+                meditations: [
+                    {
+                        id: 1,
+                        title: "Morning Mindfulness",
+                        description: "Start your day with clarity and intention through this guided mindfulness practice.",
+                        duration: 10,
+                        category: "mindfulness",
+                        difficulty: "beginner",
+                        rating: 4.7
+                    },
+                    {
+                        id: 2,
+                        title: "Deep Sleep Meditation",
+                        description: "Drift into a peaceful slumber with this soothing meditation designed for deep rest.",
+                        duration: 20,
+                        category: "sleep",
+                        difficulty: "beginner",
+                        rating: 4.9
+                    },
+                    {
+                        id: 3,
+                        title: "Anxiety Relief",
+                        description: "Release tension and calm your mind with techniques specifically for anxiety relief.",
+                        duration: 15,
+                        category: "anxiety",
+                        difficulty: "intermediate",
+                        rating: 4.5
+                    },
+                    {
+                        id: 4,
+                        title: "Focus Enhancement",
+                        description: "Improve your concentration and mental clarity with this focused attention practice.",
+                        duration: 10,
+                        category: "focus",
+                        difficulty: "intermediate",
+                        rating: 4.3
+                    },
+                    {
+                        id: 5,
+                        title: "Breath Awareness",
+                        description: "Connect with your breath and anchor yourself in the present moment.",
+                        duration: 5,
+                        category: "breathing",
+                        difficulty: "beginner",
+                        rating: 4.6
+                    },
+                    {
+                        id: 6,
+                        title: "Body Scan Relaxation",
+                        description: "Release physical tension and promote deep relaxation throughout your body.",
+                        duration: 30,
+                        category: "mindfulness",
+                        difficulty: "beginner",
+                        rating: 4.8
+                    },
+                    {
+                        id: 7,
+                        title: "Loving Kindness",
+                        description: "Cultivate compassion and positive emotions with this heart-opening practice.",
+                        duration: 15,
+                        category: "mindfulness",
+                        difficulty: "intermediate",
+                        rating: 4.7
+                    },
+                    {
+                        id: 8,
+                        title: "Power Nap",
+                        description: "Recharge your energy with this short, effective meditation for a quick rest.",
+                        duration: 10,
+                        category: "sleep",
+                        difficulty: "beginner",
+                        rating: 4.4
+                    },
+                    {
+                        id: 9,
+                        title: "Stress Release",
+                        description: "Let go of stress and tension with this calming guided meditation.",
+                        duration: 20,
+                        category: "anxiety",
+                        difficulty: "beginner",
+                        rating: 4.6
+                    },
+                    {
+                        id: 10,
+                        title: "Advanced Concentration",
+                        description: "Deepen your focus with this advanced practice for sustained attention.",
+                        duration: 30,
+                        category: "focus",
+                        difficulty: "advanced",
+                        rating: 4.5
+                    },
+                    {
+                        id: 11,
+                        title: "Box Breathing",
+                        description: "Balance your nervous system with this structured breathing technique.",
+                        duration: 5,
+                        category: "breathing",
+                        difficulty: "beginner",
+                        rating: 4.3
+                    },
+                    {
+                        id: 12,
+                        title: "Sleep Stories",
+                        description: "Drift off to sleep with these calming narratives designed for restful sleep.",
+                        duration: 25,
+                        category: "sleep",
+                        difficulty: "beginner",
+                        rating: 4.9
+                    }
+                ],
+                
+                get filteredMeditations() {
+                    return this.meditations.filter(meditation => {
+                        // Search filter
+                        if (this.searchQuery && !meditation.title.toLowerCase().includes(this.searchQuery.toLowerCase()) && 
+                            !meditation.description.toLowerCase().includes(this.searchQuery.toLowerCase())) {
+                            return false;
+                        }
+                        
+                        // Category filter
+                        if (this.filters.category && meditation.category !== this.filters.category) {
+                            return false;
+                        }
+                        
+                        // Duration filter
+                        if (this.filters.duration) {
+                            if (this.filters.duration === '30' && meditation.duration < 30) {
+                                return false;
+                            } else if (this.filters.duration !== '30' && meditation.duration !== parseInt(this.filters.duration)) {
+                                return false;
+                            }
+                        }
+                        
+                        // Difficulty filter
+                        if (this.filters.difficulty && meditation.difficulty !== this.filters.difficulty) {
+                            return false;
+                        }
+                        
+                        return true;
+                    });
+                },
+                
+                playMeditation(meditation) {
+                    this.currentMeditation = meditation;
+                    this.showPlayer = true;
+                },
+                
+                resetFilters() {
+                    this.filters = {
+                        category: '',
+                        duration: '',
+                        difficulty: ''
+                    };
+                    this.searchQuery = '';
+                },
+                
+                formatTime(seconds) {
+                    const mins = Math.floor(seconds / 60);
+                    const secs = seconds % 60;
+                    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
